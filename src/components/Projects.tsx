@@ -26,6 +26,7 @@ interface Project {
   built: string;
   stack: string[];
   href: string;
+  image: string;
   gradient: string;
   accentColor: string;
 }
@@ -41,6 +42,7 @@ const projects: Project[] = [
       "Led the digital and technical workflow side of the business by building the public-facing website, structuring product and support content, and designing quote/contact workflows around how real customers evaluate condensing units. I also planned future customer portal functionality, including account-based pricing, invoice access, quote requests, and Odoo integration to connect the website with internal operations.",
     stack: ["Next.js", "Tailwind CSS", "AWS", "NGINX", "PM2", "Odoo", "Customer Workflows", "Documentation"],
     href: "https://sierraclimatetech.com/",
+    image: "/sierraPortfolio.webp",
     gradient: "from-emerald-900/60 to-slate-900",
     accentColor: "emerald",
   },
@@ -54,6 +56,7 @@ const projects: Project[] = [
       "Built fullstack product workflows across the user and admin experience, including AI tool submissions, admin dashboard functionality, review displays, user dashboard sections, and database-backed UI logic. The project gave me hands-on experience turning a product idea into working frontend screens, backend routes, and data-driven workflows.",
     stack: ["React.js", "Node.js", "AWS", "Express.js", "Javascript", "MySQL", "JSON"],
     href: "https://github.com/CSC-648-SFSU/CSC-648-848-S02-Spring2025-TEAMNumber5",
+    image: "/aiScoutPortfolio.webp",
     gradient: "from-blue-900/60 to-slate-900",
     accentColor: "blue",
   },
@@ -67,6 +70,7 @@ const projects: Project[] = [
       "Built the frontend and fullstack layer: interactive analytics dashboards, c3.js chart integrations, Facebook/Instagram API pipelines, and a Node.js backend powering real-time data views.",
     stack: ["React", "Node.js", "c3.js", "Facebook API", "Instagram API", "Git", "Jira", "Tailwind CSS"],
     href: "https://www.myinfluency.com/",
+    image: "/myInfluencyPortfolio.webp",
     gradient: "from-purple-900/60 to-slate-900",
     accentColor: "purple",
   },
@@ -80,6 +84,7 @@ const projects: Project[] = [
       "Worked in a founder/operator role across customer discovery, technical prototyping, and product direction. I helped build and test IoT sensor concepts for agriculture, including flow, GPS, and soil moisture sensing, while gathering feedback from farmers to understand real operational pain points. This required translating field problems into technical prototypes and explaining hardware/software tradeoffs in practical business terms.",
     stack: ["IoT Sensors", "Arduino", "Python", "Embedded Systems", "Customer Discovery", "nrf52840", "PCB Prototyping"],
     href: "https://www.visense.farm/home",
+    image: "/visensePortfolio.webp", 
     gradient: "from-amber-900/60 to-slate-900",
     accentColor: "amber",
   },
@@ -89,22 +94,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <FadeIn delay={index * 100}>
       <div className="group flex h-full flex-col rounded-2xl border border-white/8 bg-white/[0.02] transition-all duration-300 hover:border-white/15 hover:bg-white/[0.04] hover:shadow-2xl hover:shadow-black/40">
-        {/* Visual placeholder */}
-        <div
-          className={`relative aspect-video overflow-hidden rounded-t-2xl bg-gradient-to-br ${project.gradient} flex items-center justify-center`}
-        >
-          {/* Subtle grid pattern */}
-          <div
-            className="absolute inset-0 opacity-40"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-            }}
+        {/* Project image */}
+        <div className="relative aspect-video overflow-hidden rounded-t-2xl bg-slate-900">
+          <img
+            src={project.image}
+            alt={`${project.title} project preview`}
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
-          <span className="relative select-none text-4xl font-bold text-white/8 text-center px-4">
-            {project.title}
-          </span>
         </div>
 
         {/* Card body */}

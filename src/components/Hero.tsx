@@ -245,7 +245,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right column: image placeholder */}
+          {/* Right column: headshot */}
           <div
             className="w-full max-w-[280px] shrink-0 lg:w-[300px] lg:max-w-none"
             style={{
@@ -254,27 +254,11 @@ export default function Hero() {
             }}
           >
             <div className="relative aspect-square overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-indigo-950/80 to-slate-900">
-              {/* Dot grid texture */}
-              <div
-                className="absolute inset-0 opacity-40"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle, rgba(99,102,241,0.35) 1px, transparent 1px)",
-                  backgroundSize: "22px 22px",
-                }}
-                aria-hidden="true"
+              <img
+                src="/darshveer-headshot.webp"
+                alt="Darshveer Singh professional headshot"
+                className="h-full w-full object-cover object-center"
               />
-              {/* Centre glow */}
-              <div
-                className="pointer-events-none absolute inset-0 flex items-center justify-center"
-                aria-hidden="true"
-              >
-                <div className="h-40 w-40 rounded-full bg-indigo-600/10 blur-3xl" />
-              </div>
-              {/* Person icon */}
-              <div className="absolute inset-0 flex items-center justify-center text-indigo-400/25">
-                <UserIcon />
-              </div>
             </div>
           </div>
 
