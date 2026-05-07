@@ -84,9 +84,23 @@ const projects: Project[] = [
       "Worked in a founder/operator role across customer discovery, technical prototyping, and product direction. I helped build and test IoT sensor concepts for agriculture, including flow, GPS, and soil moisture sensing, while gathering feedback from farmers to understand real operational pain points. This required translating field problems into technical prototypes and explaining hardware/software tradeoffs in practical business terms.",
     stack: ["IoT Sensors", "Arduino", "Python", "Embedded Systems", "Customer Discovery", "nrf52840", "PCB Prototyping"],
     href: "https://www.visense.farm/home",
-    image: "/visensePortfolio.webp", 
+    image: "/visensePortfolio.webp",
     gradient: "from-amber-900/60 to-slate-900",
     accentColor: "amber",
+  },
+  {
+    title: "Indfoss Refrigeration",
+    subtitle: "Commercial HVAC & Refrigeration Website",
+    role: "Frontend Engineer",
+    problem:
+      "Indfoss needed a professional online presence for its commercial HVAC and refrigeration services. The business needed to communicate emergency service, service areas, and equipment expertise while making it easy for customers to call directly from mobile or desktop.",
+    built:
+      "Designed and developed a phone-first marketing site for a Bay Area commercial HVAC and refrigeration company, including service sections, maintenance messaging, trust/credentials content, and mobile click-to-call CTAs. Also handled Vercel deployment, custom domain setup through Squarespace DNS, and SEO-ready page structure and metadata.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "Squarespace DNS", "WebP Optimization", "Responsive Design"],
+    href: "https://indfossrefrigeration.com",
+    image: "/indfossPortfolio.webp",
+    gradient: "from-cyan-900/60 to-slate-900",
+    accentColor: "cyan",
   },
 ];
 
