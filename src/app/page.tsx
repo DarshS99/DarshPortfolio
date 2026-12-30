@@ -1,15 +1,18 @@
 import Hero from "@/components/Hero";
-import SalesEngineeringFit from "@/components/SalesEngineeringFit";
-import Projects from "@/components/Projects";
+import Projects, { OtherProjects } from "@/components/Projects";
+import Manufacturing from "@/components/Manufacturing";
 import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main>
+    <>
       <Hero />
-      <SalesEngineeringFit />
-      <Projects />
+      <main id="work">
+        <Projects />
+        <Manufacturing />
+        <OtherProjects />
+      </main>
       <Contact />
-    </main>
+    </>
   );
 }

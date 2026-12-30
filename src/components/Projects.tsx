@@ -1,216 +1,117 @@
-import FadeIn from "@/components/FadeIn";
+import Image from "next/image";
+import { ExternalLink } from "@/components/Links";
 
-function ArrowIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12h14M12 5l7 7-7 7" />
-    </svg>
-  );
-}
-
-interface Project {
-  title: string;
-  subtitle: string;
-  role: string;
-  problem: string;
-  built: string;
-  stack: string[];
-  href: string;
-  image: string;
-  gradient: string;
-  accentColor: string;
-}
-
-const projects: Project[] = [
+const featured = [
   {
-    title: "Sierra Climate Tech",
-    subtitle: "Sales Engineering, Customer Workflows & Web Platform",
-    role: "Technical Lead",
-    problem:
-      "Sierra Climate Tech needed a clearer way to present highly technical HVAC products to contractors, distributors, and customers. Buyers needed to understand product capabilities, request quotes, access documentation, and eventually interact with account-based workflows such as invoices, vendor pricing, and customer-specific support.",
-    built:
-      "Led the digital and technical workflow side of the business by building the public-facing website, structuring product and support content, and designing quote/contact workflows around how real customers evaluate condensing units. I also planned future customer portal functionality, including account-based pricing, invoice access, quote requests, and Odoo integration to connect the website with internal operations.",
-    stack: ["Next.js", "Tailwind CSS", "AWS", "NGINX", "PM2", "Odoo", "Customer Workflows", "Documentation"],
-    href: "https://sierraclimatetech.com/",
-    image: "/sierraPortfolio.webp",
-    gradient: "from-emerald-900/60 to-slate-900",
-    accentColor: "emerald",
+    company: "Sierra Climate Technologies",
+    role: "Head of Engineering",
+    image: "/sierra-unit.webp",
+    alt: "Sierra condensing unit with its enclosure, service valves, and protective grille",
+    width: 2000,
+    height: 1125,
+    url: "https://sierraclimatetech.com/",
+    link: "Visit Sierra",
+    headline: "Commercial refrigeration",
+    intro: "I coordinate design work across roughly 22 condensing unit configurations. I’ve helped close 100 sales by demonstrating equipment, preparing quotes, and negotiating prices.",
+    more: "Design, pricing & UL review",
+    notes: [
+      ["Equipment design", "I create the wiring diagrams and equipment layouts and supervise the 3D CAD work. I coordinated changes to the schematics and enclosures in response to feedback from UL engineers."],
+      ["UL submission", "I led six months of preparation for UL 60335-2-89 certification, worked directly with UL engineers, and submitted the technical documentation and units for verification."],
+      ["Pricing and demonstrations", "I use component costs and overhead to check margins for each configuration and compare our pricing with competing equipment. At AHR Expo 2026 in Las Vegas, I demonstrated our units to prospective customers."],
+    ],
   },
   {
-    title: "AI Scout",
-    subtitle: "Fullstack AI Product & Admin Workflow Platform",
-    role: "Fullstack Engineer",
-    problem:
-      "The AI tools space was fragmented and hard to navigate. Builders and decision-makers needed a structured, reviewable directory of AI products with community trust signals.",
-    built:
-      "Built fullstack product workflows across the user and admin experience, including AI tool submissions, admin dashboard functionality, review displays, user dashboard sections, and database-backed UI logic. The project gave me hands-on experience turning a product idea into working frontend screens, backend routes, and data-driven workflows.",
-    stack: ["React.js", "Node.js", "AWS", "Express.js", "Javascript", "MySQL", "JSON"],
-    href: "https://github.com/CSC-648-SFSU/CSC-648-848-S02-Spring2025-TEAMNumber5",
-    image: "/aiScoutPortfolio.webp",
-    gradient: "from-blue-900/60 to-slate-900",
-    accentColor: "blue",
-  },
-  {
-    title: "MyInfluency",
-    subtitle: "Analytics Dashboard & API-Connected Frontend Work",
-    role: "Frontend & Fullstack Engineer (Internship)",
-    problem:
-      "Marketing teams needed visibility into influencer campaign performance across Facebook and Instagram but existing tools were expensive and hard to customize.",
-    built:
-      "Built the frontend and fullstack layer: interactive analytics dashboards, c3.js chart integrations, Facebook/Instagram API pipelines, and a Node.js backend powering real-time data views.",
-    stack: ["React", "Node.js", "c3.js", "Facebook API", "Instagram API", "Git", "Jira", "Tailwind CSS"],
-    href: "https://www.myinfluency.com/",
-    image: "/myInfluencyPortfolio.webp",
-    gradient: "from-purple-900/60 to-slate-900",
-    accentColor: "purple",
-  },
-  {
-    title: "Visense Tech",
-    subtitle: "IoT Solutions, Customer Discovery & Technical Prototyping",
-    role: "Co-founder",
-    problem:
-      "Farmers needed better visibility into field conditions, water usage, and crop-related data, but many existing monitoring tools were expensive, difficult to deploy, or not designed around the day-to-day realities of smaller agricultural operations.",
-    built:
-      "Worked in a founder/operator role across customer discovery, technical prototyping, and product direction. I helped build and test IoT sensor concepts for agriculture, including flow, GPS, and soil moisture sensing, while gathering feedback from farmers to understand real operational pain points. This required translating field problems into technical prototypes and explaining hardware/software tradeoffs in practical business terms.",
-    stack: ["IoT Sensors", "Arduino", "Python", "Embedded Systems", "Customer Discovery", "nrf52840", "PCB Prototyping"],
-    href: "https://www.visense.farm/home",
+    company: "Visense Tech",
+    role: "Lead Engineer / Sales Engineer",
     image: "/visensePortfolio.webp",
-    gradient: "from-amber-900/60 to-slate-900",
-    accentColor: "amber",
-  },
-  {
-    title: "Indfoss Refrigeration",
-    subtitle: "Commercial HVAC & Refrigeration Website",
-    role: "Frontend Engineer",
-    problem:
-      "Indfoss needed a professional online presence for its commercial HVAC and refrigeration services. The business needed to communicate emergency service, service areas, and equipment expertise while making it easy for customers to call directly from mobile or desktop.",
-    built:
-      "Designed and developed a phone-first marketing site for a Bay Area commercial HVAC and refrigeration company, including service sections, maintenance messaging, trust/credentials content, and mobile click-to-call CTAs. Also handled Vercel deployment, custom domain setup through Squarespace DNS, and SEO-ready page structure and metadata.",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "Squarespace DNS", "WebP Optimization", "Responsive Design"],
-    href: "https://indfossrefrigeration.com",
-    image: "/indfossPortfolio.webp",
-    gradient: "from-cyan-900/60 to-slate-900",
-    accentColor: "cyan",
+    alt: "Visense circuit boards for wireless field sensors",
+    width: 1222,
+    height: 675,
+    url: "https://www.visense.farm/home",
+    link: "Visit Visense",
+    headline: "Wireless irrigation sensors",
+    intro: "I worked with farmers to identify which field conditions shaped their irrigation decisions. I field-tested wireless sensors and built a test tool that cut manual QA time by 50%.",
+    more: "Field trials & sensor testing",
+    notes: [
+      ["From interviews to prototypes", "I translated farmers’ feedback into sensor requirements and tested wireless prototypes built around Nordic nRF52840 microcontrollers and Bluetooth Low Energy."],
+      ["Validation", "I checked calibration and signal integrity against reference instruments. My Python tool automated data collection and testing across development boards and custom circuit boards."],
+      ["Irrigation decisions", "I combined field readings with environmental data from government sources to recommend irrigation schedules. I also led a distributed team through three major releases in under six months."],
+    ],
   },
 ];
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+export default function Projects() {
   return (
-    <FadeIn delay={index * 100}>
-      <div className="group flex h-full flex-col rounded-2xl border border-white/8 bg-white/[0.02] transition-all duration-300 hover:border-white/15 hover:bg-white/[0.04] hover:shadow-2xl hover:shadow-black/40">
-        {/* Project image */}
-        <div className="relative aspect-video overflow-hidden rounded-t-2xl bg-slate-900">
-          <img
-            src={project.image}
-            alt={`${project.title} project preview`}
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-
-        {/* Card body */}
-        <div className="flex flex-1 flex-col p-6">
-          {/* Title + role on same line, subtitle below */}
-          <div className="mb-4">
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="text-lg font-semibold text-white">{project.title}</h3>
-              <span className="shrink-0 text-xs text-gray-500">{project.role}</span>
+    <section id="projects" className="wrap work-section" aria-labelledby="work-title">
+      <h2 id="work-title" className="section-title">Selected work</h2>
+      <div className="case-grid grid items-start gap-7 md:grid-cols-2">
+        {featured.map((project) => (
+          <article className="case" key={project.company}>
+            <div className="case-photo">
+              <Image src={project.image} alt={project.alt} width={project.width} height={project.height}
+                sizes="(max-width: 767px) 94vw, (max-width: 1230px) 46vw, 550px" />
             </div>
-            <p className="mt-1 text-sm font-medium text-indigo-400">
-              {project.subtitle}
-            </p>
-          </div>
-
-          {/* Business problem */}
-          <div className="mb-4">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
-              Business Problem
-            </p>
-            <p className="text-sm leading-relaxed text-gray-400">
-              {project.problem}
-            </p>
-          </div>
-
-          {/* What I built */}
-          <div className="mb-5">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
-              What I Built
-            </p>
-            <p className="text-sm leading-relaxed text-gray-400">
-              {project.built}
-            </p>
-          </div>
-
-          {/* Stack badges */}
-          <div className="mb-6 flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-gray-300"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          {/* Link button — pushed to bottom */}
-          <div className="mt-auto">
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-4 py-2 text-sm font-medium text-indigo-300 transition-all duration-200 hover:border-indigo-400/50 hover:bg-indigo-500/20 hover:text-indigo-200"
-            >
-              View Project
-              <ArrowIcon />
-            </a>
-          </div>
-        </div>
+            <div className="case-body">
+              <p className="case-byline">
+                <strong>{project.company}</strong>
+                <span>{project.role}</span>
+              </p>
+              <h3>{project.headline}</h3>
+              <p className="summary">{project.intro}</p>
+              <details className="disclosure">
+                <summary>{project.more}</summary>
+                <div className="case-notes">
+                  {project.notes.map(([title, description]) => (
+                    <section key={title}>
+                      <h4>{title}</h4>
+                      <p>{description}</p>
+                    </section>
+                  ))}
+                  <ExternalLink href={project.url}>{project.link}</ExternalLink>
+                </div>
+              </details>
+            </div>
+          </article>
+        ))}
       </div>
-    </FadeIn>
+    </section>
   );
 }
 
-export default function Projects() {
-  return (
-    <section
-      id="projects"
-      className="relative bg-[#08080f] py-28 px-6"
-      style={{
-        backgroundImage:
-          "radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.06) 0%, transparent 60%)",
-      }}
-    >
-      <div className="mx-auto max-w-5xl">
-        {/* Header */}
-        <FadeIn className="mb-16 text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-indigo-400">
-            Selected Work
-          </p>
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Featured Projects
-          </h2>
-          <p className="mx-auto max-w-xl text-base text-gray-400 leading-relaxed">
-            Customer-facing products, AI tools platforms, and entrepreneurial
-            technical execution — each one shipping real value to real users.
-          </p>
-        </FadeIn>
+const other = [
+  {
+    title: "Indfoss Refrigeration",
+    image: "/indfossPortfolio.webp",
+    href: "https://www.indfossrefrigeration.com/",
+    body: "I designed a mobile site that helps Bay Area businesses check service coverage and call for emergency HVAC and refrigeration repairs.",
+  },
+  {
+    title: "MyInfluency",
+    image: "/myInfluencyPortfolio.webp",
+    href: "https://www.myinfluency.com/",
+    body: "I built social media analytics dashboards and rewrote database queries to cut load times on contract pages by up to 80%.",
+  },
+  {
+    title: "AI Scout",
+    image: "/aiScoutPortfolio.webp",
+    body: "For a university team project, I built the submission and review tools for an AI product directory, along with its admin dashboard.",
+  },
+];
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
-          ))}
-        </div>
+export function OtherProjects() {
+  return (
+    <section className="wrap other-work" aria-labelledby="other-heading">
+      <h2 id="other-heading" className="section-title">Other projects</h2>
+      <div className="grid gap-8 sm:grid-cols-3 sm:gap-6">
+        {other.map((project) => (
+          <article key={project.title}>
+            <Image src={project.image} alt="" width={1200} height={675}
+              className="aspect-video w-full rounded-lg object-cover object-top"
+              sizes="(max-width: 639px) 92vw, (max-width: 1230px) 30vw, 360px" />
+            <h3>{project.href ? <ExternalLink href={project.href}>{project.title}</ExternalLink> : project.title}</h3>
+            <p>{project.body}</p>
+          </article>
+        ))}
       </div>
     </section>
   );

@@ -12,25 +12,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Darshveer Singh | Sales & Applications Engineering";
+const description =
+  "Head of Engineering at Sierra Climate Technologies. Explore my work in commercial refrigeration, technical sales, manufacturing systems, and agricultural IoT.";
+
 export const metadata: Metadata = {
-  title: "Darshveer Singh — Sales Engineer & GTM Lead",
-  description:
-    "Portfolio of Darshveer Singh — software engineer and founder-operator focused on frontend, fullstack development, customer-facing workflows, and technical solutions.",
+  metadataBase: new URL("https://www.builtbydarsh.com"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title, description, url: "/", type: "profile",
+    firstName: "Darshveer", lastName: "Singh", siteName: "Built by Darsh",
+  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-[#08080f] text-gray-100">
-        {children}
-      </body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }
